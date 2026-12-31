@@ -1,7 +1,5 @@
 out/
 .DS_Store
-*.p12
-Victim/
 .theos/
 packages/
 xcuserdata
@@ -9,3 +7,4 @@ xcuserdata
 Pwnify/pwnify
 InstallerVictim.ipa
 _build
+Victim/InstallerVictim.ipa
