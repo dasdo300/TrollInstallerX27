@@ -15,7 +15,7 @@
 #ifndef EMBEDDED_ROOT_HELPER
 #import "codesign.h"
 #import "coretrust_bug.h"
-#import "FAT.h"
+#import "Fat.h"
 #import "MachO.h"
 #import "FileStream.h"
 #import "Host.h"
@@ -715,10 +715,10 @@ int signApp(NSString* appPath)
 	while(fileURL = [enumerator nextObject])
 	{
 		NSString *filePath = fileURL.path;
-		FAT *fat = fat_init_from_path(filePath.fileSystemRepresentation);
+		Fat *fat = fat_init_from_path(filePath.fileSystemRepresentation);
 		if (fat) {
 			NSLog(@"%@ is binary", filePath);
-			MachO *machoForExtraction = fat_find_preferred_slice(fat);
+			MachO *machoForExtraction = fat_find_slice(fat, CPU_TYPE_ARM64, CPU_SUBTYPE_ARM64E);
 			if (machoForExtraction) {
 				// Extract best slice
 				NSString *tmpPath = [NSTemporaryDirectory() stringByAppendingPathComponent:[NSUUID UUID].UUIDString];
@@ -775,10 +775,10 @@ int signApp(NSString* appPath)
 	while(fileURL = [enumerator nextObject])
 	{
 		NSString *filePath = fileURL.path;
-		FAT *fat = fat_init_from_path(filePath.fileSystemRepresentation);
+		Fat *fat = fat_init_from_path(filePath.fileSystemRepresentation);
 		if (fat) {
 			NSLog(@"%@ is binary", filePath);
-			MachO *macho = fat_find_preferred_slice(fat);
+			MachO *macho = fat_find_slice(fat, CPU_TYPE_ARM64, CPU_SUBTYPE_ARM64E);
 			if (macho) {
 				if (macho_is_encrypted(macho)) {
 					NSLog(@"[%@] Cannot apply CoreTrust bypass on an encrypted binary!", filePath);
